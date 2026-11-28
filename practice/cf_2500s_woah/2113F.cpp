@@ -2,7 +2,6 @@
 using namespace std;
 
 
-// THIS IS NOT A SECOND SUBMISSION BTW
 //#define GREATERIC_DEBUG
 
 
@@ -76,7 +75,9 @@ struct EdgeEntry {
   int id;
 
   bool operator < (const EdgeEntry& other) const {
-    return v < other.v;
+    // YOU FUCKING IDIOT
+    // STOP RELYING ON GITHUB COPILOT
+    return id < other.id;
   }
 };
 
@@ -140,6 +141,15 @@ void solve() {
     }
   }
 
+  fprintf(stderr, "Adjacency list:\n");
+  for (int v = 1; v <= 2*n; v++) {
+    fprintf(stderr, "v = %d:  ", v);
+    for (const EdgeEntry& e : adj[v]) {
+      fprintf(stderr, "[v%d id%d]  ", e.v, e.id);
+    }
+    fprintf(stderr, "\n");
+  }
+
   vector<bool> visited(2*n+1, false);
   for (int vstart = 1; vstart <= 2*n; vstart++) {
     if (visited[vstart])  continue;
@@ -152,17 +162,23 @@ void solve() {
       fprintf(stderr, "vstart = %d is a cycle\n", vstart);
       PRINTVEC(cycle);
       // traverse the cycle
-      for (int i = 0; i < cycle.size(); i++) {
-        int v1 = cycle[i], v2 = cycle[(i+1) % cycle.size()];
-        bool found = false;
-        for (const EdgeEntry& e : adj[v1]) {
-          if (e.v == v2) {
-            directions[e.id] = {v1, v2};
-            found = true;
-            break;
+      if (cycle.size() == 2) {
+        EdgeEntry e1 = *adj[cycle[0]].begin(), e2 = *adj[cycle[0]].rbegin();
+        directions[e1.id] = {cycle[0], cycle[1]};
+        directions[e2.id] = {cycle[1], cycle[0]};
+      } else {
+        for (int i = 0; i < cycle.size(); i++) {
+          int v1 = cycle[i], v2 = cycle[(i+1) % cycle.size()];
+          bool found = false;
+          for (const EdgeEntry& e : adj[v1]) {
+            if (e.v == v2) {
+              directions[e.id] = {v1, v2};
+              found = true;
+              break;
+            }
           }
+          assert(found);
         }
-        assert(found);
       }
     } else {
       // dfs style thing
