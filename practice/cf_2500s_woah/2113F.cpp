@@ -2,6 +2,7 @@
 using namespace std;
 
 
+// THIS IS NOT A SECOND SUBMISSION BTW
 //#define GREATERIC_DEBUG
 
 
