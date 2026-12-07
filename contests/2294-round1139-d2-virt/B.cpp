@@ -73,8 +73,16 @@ constexpr static inline int roundup(int a, int b) { return ceildiv(a, b) * b; }
 
 
 void solve() {
-  int n;
-  cin >> n;
+  long x, k;  cin >> x >> k;
+
+  long mini = (k/2) * 2 + ceildivl(k, 2) * 1;
+  long maxi = (k/2) * 2 + ceildivl(k, 2) * 3;
+
+  if (mini <= x && x <= maxi) {
+    cout << "YES\n";
+  } else {
+    cout << "NO\n";
+  }
 
 }
 
