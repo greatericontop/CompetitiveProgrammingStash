@@ -75,7 +75,35 @@ constexpr static inline int roundup(int a, int b) { return ceildiv(a, b) * b; }
 void solve() {
   int n;
   cin >> n;
+  vector<long> a(n+1);
+  FORI1(n)  cin >> a[i];
+  vector<long> prefixsum(n+1, 0);
+  FORI1(n)  prefixsum[i] = prefixsum[i-1] + a[i];
+  long TOTALSUM = prefixsum[n];
 
+  // first one: 1...i
+  // initially, the breakpoint is suffix sum n...n as y' = 1/(X+1) Y
+  map<long, int> suffixsum_count;
+  suffixsum_count[a[n]]++;  //n...n
+  long ans = 0;
+  for (int i = n-2; i >= 1; i--) {
+    long X = prefixsum[i];
+    long Y = TOTALSUM - X;
+    if (X == -1) {
+      if (Y == 0) {
+        // then every division works
+        ans += n-i-1;
+      }
+    } else if (Y % (X+1) == 0) {
+      long yprime = Y / (X+1);
+      ans += suffixsum_count[yprime];
+    }
+
+    // add 1...i-1, i, i+1...n for the next one
+    suffixsum_count[TOTALSUM - prefixsum[i]]++;  // i+1...n
+  }
+
+  cout << ans << "\n";
 }
 
 
