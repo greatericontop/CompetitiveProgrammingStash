@@ -74,9 +74,7 @@ struct TreeData {
 
   void add_tag(long x) {
     int i = INT(values.size()) - 1;
-    assert(tags.empty() || tags.back().index <= i);
-    long xx = tags.empty() ? LONG(x) : gcd(tags.back().x, LONG(x));
-    tags.pb(Tag{i, xx});
+    tags.pb(Tag{i, x});
     fold_tags();
   }
 
@@ -112,8 +110,7 @@ struct TreeData {
     Tag& t2 = tags[INT(tags.size()) - 1];  //this one is back
     assert(t1.index <= t2.index);
     if (t1.index == t2.index) {
-      assert(gcd(t1.x, t2.x) == t2.x);
-      t1.x = t2.x;
+      t1.x = gcd(t1.x, t2.x);
       tags.pop_back();
     }
   }
