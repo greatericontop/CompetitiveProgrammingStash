@@ -54,12 +54,6 @@ using namespace std;
 using pairii = pair<int, int>;
 using pairll = pair<long, long>;
 using AdjList = vector<vector<int>>;
-// Positive numbers only
-constexpr static inline int ceildiv(int a, int b) { return (a + b - 1) / b; }
-constexpr static inline long ceildivl(long a, long b) { return (a + b - 1) / b; }
-// Round :a: down or up to the closest multiple of :b:
-constexpr static inline int rounddown(int a, int b) { return (a / b) * b; }
-constexpr static inline int roundup(int a, int b) { return ceildiv(a, b) * b; }
 //constexpr static long MOD = 1'000'000'007LL;
 //constexpr static long MOD =   998'244'353LL;
 
@@ -80,6 +74,7 @@ struct TreeData {
 
   void add_tag(long x) {
     int i = INT(values.size()) - 1;
+    assert(tags.empty() || tags.back().index <= i);
     long xx = tags.empty() ? LONG(x) : gcd(tags.back().x, LONG(x));
     tags.pb(Tag{i, xx});
     fold_tags();
@@ -114,7 +109,8 @@ struct TreeData {
     while (!tags.empty() && tags.back().index < 0)  tags.pop_back();
     if (tags.size() < 2)  return;
     Tag& t1 = tags[INT(tags.size()) - 2];
-    Tag& t2 = tags[INT(tags.size()) - 1];
+    Tag& t2 = tags[INT(tags.size()) - 1];  //this one is back
+    assert(t1.index <= t2.index);
     if (t1.index == t2.index) {
       assert(gcd(t1.x, t2.x) == t2.x);
       t1.x = t2.x;
@@ -188,6 +184,7 @@ void solve() {
             d.values.pb(back);  //no tag needed since we already gcd by v_value
           }
         }
+        assert(data[c].tags.empty());
       }
       if (!tree_is_good) {
         d.values.pb(v_value);  //ourselves can propagate
