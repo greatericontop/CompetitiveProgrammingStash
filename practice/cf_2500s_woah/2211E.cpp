@@ -82,6 +82,7 @@ struct TreeData {
     int i = INT(values.size()) - 1;
     long xx = tags.empty() ? LONG(x) : gcd(tags.back().x, LONG(x));
     tags.pb(Tag{i, xx});
+    fold_tags();
   }
 
   long get_back() {
@@ -97,27 +98,28 @@ struct TreeData {
 
   void pop_back() {
     assert(!values.empty());
-    while (!tags.empty()) {
+    if (!tags.empty()) {
       Tag& t = tags.back();
       assert(t.index < INT(values.size()));
       if (t.index == INT(values.size()) - 1) {
         t.index = INT(values.size()) - 2;
-      } else {
-        break;
       }
-      if (t.index == -1) {
-        tags.pop_back();
-      } else if (tags.size() >= 2) {
-        Tag& t2 = tags[INT(tags.size()) - 2];
-        if (t2.index > t.index) {
-          t2.index = t.index;
-          assert(gcd(t2.x, t.x) == t.x);
-          t2.x = t.x;
-          tags.pop_back();
-        }
-      }
+      fold_tags();
     }
     values.pop_back();
+  }
+
+  /* Maintain strictly increasing invariant */
+  void fold_tags() {
+    while (!tags.empty() && tags.back().index < 0)  tags.pop_back();
+    if (tags.size() < 2)  return;
+    Tag& t1 = tags[INT(tags.size()) - 2];
+    Tag& t2 = tags[INT(tags.size()) - 1];
+    if (t1.index == t2.index) {
+      assert(gcd(t1.x, t2.x) == t2.x);
+      t1.x = t2.x;
+      tags.pop_back();
+    }
   }
 };
 
