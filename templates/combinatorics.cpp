@@ -5,7 +5,7 @@ using namespace std;
 
 
 
-constexpr static long MOD = 1'000'000'007LL;
+constexpr static int64_t MOD = 1'000'000'007LL;
 
 /* O(log exp) */
 int64_t mod_exp(int64_t base, int64_t exp) {
