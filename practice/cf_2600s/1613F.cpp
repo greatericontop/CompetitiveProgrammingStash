@@ -64,6 +64,7 @@ constexpr static inline int rounddown(int a, int b) { return (a / b) * b; }
 constexpr static inline int roundup(int a, int b) { return ceildiv(a, b) * b; }
 //constexpr static long MOD = 1'000'000'007LL;
 //constexpr static long MOD =   998'244'353LL;
+#pragma GCC target("avx2")
 #include <immintrin.h>
 using int64 = int64_t;
 constexpr static int64_t FFTMOD = 998'244'353LL;
